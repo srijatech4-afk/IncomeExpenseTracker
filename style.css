@@ -1,0 +1,834 @@
+/* ================================
+   RESET
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #080810;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+
+/* ================================
+   NAVBAR
+================================ */
+
+.navbar {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background: rgba(8, 8, 16, 0.92);
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #ff3d71;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.navbar nav a {
+    color: #cfcfd8;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: #ff3d71;
+}
+
+#watchlistCount {
+    background: #ff3d71;
+    color: white;
+    padding: 2px 7px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin-left: 4px;
+}
+
+
+/* ================================
+   HERO
+================================ */
+
+.hero {
+    min-height: 570px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 80px 7%;
+
+    background:
+        radial-gradient(
+            circle at 75% 40%,
+            rgba(255, 61, 113, 0.22),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 30% 70%,
+            rgba(105, 72, 255, 0.18),
+            transparent 30%
+        ),
+        #080810;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "🎬";
+    position: absolute;
+
+    right: 8%;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    font-size: 240px;
+
+    opacity: 0.08;
+}
+
+.hero-content {
+    max-width: 720px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-label {
+    color: #ff3d71;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: 700;
+
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7vw, 82px);
+    line-height: 1.02;
+    letter-spacing: -3px;
+
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #ff3d71;
+}
+
+.hero-description {
+    max-width: 600px;
+
+    color: #a9a9b8;
+
+    font-size: 17px;
+
+    margin-bottom: 35px;
+}
+
+.hero-button {
+    display: inline-block;
+
+    padding: 14px 26px;
+
+    background: #ff3d71;
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 10px;
+
+    font-weight: 700;
+
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(255, 61, 113, 0.25);
+}
+
+
+/* ================================
+   MAIN
+================================ */
+
+main {
+    padding: 80px 7%;
+}
+
+.movie-section,
+.watchlist-section {
+    max-width: 1400px;
+    margin: auto;
+}
+
+.watchlist-section {
+    margin-top: 100px;
+}
+
+
+/* ================================
+   SECTION HEADING
+================================ */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+
+    margin-bottom: 30px;
+}
+
+.small-title {
+    color: #ff3d71;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    margin-top: 4px;
+}
+
+.section-heading > p {
+    color: #777785;
+    font-size: 14px;
+}
+
+
+/* ================================
+   SEARCH
+================================ */
+
+.search-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    max-width: 650px;
+
+    background: #11111c;
+
+    border: 1px solid #252536;
+
+    border-radius: 12px;
+
+    padding: 14px 18px;
+
+    margin-bottom: 20px;
+}
+
+.search-container span {
+    font-size: 18px;
+}
+
+.search-container input {
+    width: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 15px;
+}
+
+.search-container input::placeholder {
+    color: #777785;
+}
+
+
+/* ================================
+   GENRES
+================================ */
+
+.genre-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 40px;
+}
+
+.genre-btn {
+    padding: 9px 18px;
+
+    border-radius: 30px;
+
+    border: 1px solid #2a2a3b;
+
+    background: #11111c;
+
+    color: #aaaaba;
+
+    cursor: pointer;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.genre-btn:hover,
+.genre-btn.active {
+    background: #ff3d71;
+    border-color: #ff3d71;
+    color: white;
+}
+
+
+/* ================================
+   MOVIE GRID
+================================ */
+
+.movie-grid,
+.watchlist-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fill, minmax(220px, 1fr));
+
+    gap: 25px;
+}
+
+
+/* ================================
+   MOVIE CARD
+================================ */
+
+.movie-card {
+    background: #11111c;
+
+    border: 1px solid #222233;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    transition: 0.35s;
+
+    cursor: pointer;
+
+    position: relative;
+}
+
+.movie-card:hover {
+    transform: translateY(-8px);
+
+    border-color: #ff3d71;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+
+/* ================================
+   POSTER
+================================ */
+
+.poster {
+    height: 290px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 80px;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.poster::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.75),
+            transparent 50%
+        );
+}
+
+.poster-emoji {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* Poster backgrounds */
+
+.poster-1 {
+    background:
+        linear-gradient(135deg, #291b51, #e83d7c);
+}
+
+.poster-2 {
+    background:
+        linear-gradient(135deg, #063b4c, #0bbf9f);
+}
+
+.poster-3 {
+    background:
+        linear-gradient(135deg, #3b1d0f, #ef8b24);
+}
+
+.poster-4 {
+    background:
+        linear-gradient(135deg, #171c49, #5867dd);
+}
+
+.poster-5 {
+    background:
+        linear-gradient(135deg, #421431, #f0507b);
+}
+
+.poster-6 {
+    background:
+        linear-gradient(135deg, #102e20, #65c466);
+}
+
+.poster-7 {
+    background:
+        linear-gradient(135deg, #28184c, #9d63e8);
+}
+
+.poster-8 {
+    background:
+        linear-gradient(135deg, #142d49, #2694df);
+}
+
+.poster-9 {
+    background:
+        linear-gradient(135deg, #45200c, #d94e23);
+}
+
+.poster-10 {
+    background:
+        linear-gradient(135deg, #211735, #d546a0);
+}
+
+.poster-11 {
+    background:
+        linear-gradient(135deg, #0c3035, #25a9a4);
+}
+
+.poster-12 {
+    background:
+        linear-gradient(135deg, #35230e, #c69a35);
+}
+
+
+/* ================================
+   CARD INFO
+================================ */
+
+.movie-info {
+    padding: 18px;
+}
+
+.movie-info h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.movie-meta {
+    display: flex;
+    justify-content: space-between;
+
+    color: #858594;
+
+    font-size: 12px;
+
+    margin-bottom: 12px;
+}
+
+.rating {
+    color: #ffd166;
+}
+
+.movie-description {
+    color: #777785;
+
+    font-size: 12px;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+}
+
+
+/* ================================
+   WATCHLIST BUTTON
+================================ */
+
+.watchlist-button {
+    width: 100%;
+
+    margin-top: 15px;
+
+    padding: 10px;
+
+    border: 1px solid #303044;
+
+    border-radius: 8px;
+
+    background: #181824;
+
+    color: #ddd;
+
+    cursor: pointer;
+
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.watchlist-button:hover {
+    background: #ff3d71;
+    border-color: #ff3d71;
+    color: white;
+}
+
+.watchlist-button.saved {
+    background: rgba(255, 61, 113, 0.15);
+    color: #ff6f96;
+    border-color: #ff3d71;
+}
+
+
+/* ================================
+   NO RESULTS
+================================ */
+
+.no-results {
+    display: none;
+
+    text-align: center;
+
+    padding: 80px 20px;
+
+    color: #777785;
+}
+
+.no-results div {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.no-results h3 {
+    color: white;
+    margin-bottom: 5px;
+}
+
+
+/* ================================
+   MODAL
+================================ */
+
+.modal {
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.8);
+
+    backdrop-filter: blur(8px);
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    z-index: 1000;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 850px;
+
+    background: #11111c;
+
+    border: 1px solid #29293b;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: 300px 1fr;
+}
+
+.close-button {
+    position: absolute;
+
+    right: 15px;
+    top: 15px;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+
+    border: none;
+
+    background: rgba(0, 0, 0, 0.55);
+
+    color: white;
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    z-index: 5;
+}
+
+.modal-poster {
+    min-height: 420px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 100px;
+}
+
+.modal-info {
+    padding: 55px 40px;
+}
+
+.modal-genre {
+    display: inline-block;
+
+    background: rgba(255, 61, 113, 0.15);
+
+    color: #ff6f96;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+    margin-bottom: 15px;
+}
+
+.modal-info h2 {
+    font-size: 40px;
+
+    margin-bottom: 15px;
+}
+
+.modal-meta {
+    display: flex;
+    gap: 20px;
+
+    color: #9999a8;
+
+    font-size: 14px;
+
+    margin-bottom: 25px;
+}
+
+.modal-info > p {
+    color: #a0a0af;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+}
+
+.primary-button {
+    margin-top: 25px;
+
+    padding: 12px 22px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: #ff3d71;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-weight: 700;
+}
+
+
+/* ================================
+   FOOTER
+================================ */
+
+footer {
+    margin-top: 80px;
+
+    padding: 45px 7%;
+
+    text-align: center;
+
+    border-top: 1px solid #1d1d2a;
+
+    color: #777785;
+}
+
+.footer-logo {
+    color: white;
+
+    font-size: 20px;
+    font-weight: 800;
+
+    margin-bottom: 8px;
+}
+
+.copyright {
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 800px) {
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .navbar nav {
+        gap: 12px;
+    }
+
+    .navbar nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 70px 5%;
+        min-height: 500px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    main {
+        padding: 60px 5%;
+    }
+
+    .section-heading {
+        align-items: start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .modal-content {
+        grid-template-columns: 1fr;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .modal-poster {
+        min-height: 220px;
+    }
+
+    .modal-info {
+        padding: 30px;
+    }
+
+    .modal-info h2 {
+        font-size: 30px;
+    }
+}
+
+
+@media (max-width: 500px) {
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .navbar nav a:not(:last-child) {
+        display: none;
+    }
+
+    .movie-grid,
+    .watchlist-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .poster {
+        height: 210px;
+        font-size: 55px;
+    }
+
+    .movie-info {
+        padding: 12px;
+    }
+
+    .movie-info h3 {
+        font-size: 15px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+}
